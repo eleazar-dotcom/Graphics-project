@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solar System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="scene"></div>
+
+  <header class="title">
+    <h1>Solar System</h1>
+    <p>Drag to orbit. Scroll to zoom. Pick a body below to follow it.</p>
+  </header>
+
+  <section class="panel" aria-label="Controls">
+    <div class="row">
+      <button id="toggle" class="pill" aria-pressed="false">Pause</button>
+      <label class="speed">
+        Speed
+        <input id="speed" type="range" min="0" max="4" step="0.05" value="1" />
+      </label>
+      <label class="check"><input id="orbits" type="checkbox" checked /> Orbits</label>
+      <label class="check"><input id="labels" type="checkbox" checked /> Labels</label>
+    </div>
+    <nav id="dock" class="dock" aria-label="Choose a body"></nav>
+  </section>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

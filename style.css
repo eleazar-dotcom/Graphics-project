@@ -1,0 +1,101 @@
+:root {
+  --space: #05060d;
+  --ink: #e9ecf5;
+  --dim: #8b93ad;
+  --sun: #ffb347;
+  --line: rgba(233, 236, 245, 0.14);
+  --glass: rgba(10, 12, 24, 0.62);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--space);
+  color: var(--ink);
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+#scene { position: fixed; inset: 0; }
+
+.title {
+  position: fixed;
+  top: 28px;
+  left: 32px;
+  pointer-events: none;
+  max-width: 320px;
+}
+.title h1 {
+  margin: 0 0 8px;
+  font: 600 1.5rem/1.1 "Unbounded", sans-serif;
+  letter-spacing: 0.01em;
+}
+.title p { margin: 0; color: var(--dim); font-size: 0.9rem; line-height: 1.4; }
+
+.panel {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  width: min(920px, calc(100% - 24px));
+  padding: 14px 16px;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 0.9rem;
+}
+
+.speed, .check { display: flex; align-items: center; gap: 10px; color: var(--dim); }
+.check input { accent-color: var(--sun); }
+input[type="range"] { accent-color: var(--sun); width: 140px; }
+
+.pill, .dock button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.pill:hover, .dock button:hover { background: rgba(255, 255, 255, 0.07); }
+
+.dock { display: flex; gap: 8px; flex-wrap: wrap; }
+.dock button { display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem; }
+.dock .dot { width: 10px; height: 10px; border-radius: 50%; }
+.dock button.active { border-color: var(--sun); color: #fff; background: rgba(255, 179, 71, 0.12); }
+
+.label {
+  color: var(--ink);
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(5, 6, 13, 0.55);
+  border: 1px solid var(--line);
+  transform: translateY(-22px);
+  pointer-events: none;
+  white-space: nowrap;
+}
+body.hide-labels .label { display: none; }
+
+:focus-visible { outline: 2px solid var(--sun); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .title { top: 16px; left: 16px; }
+  .title p { display: none; }
+  .panel { bottom: 12px; }
+  input[type="range"] { width: 100px; }
+}
